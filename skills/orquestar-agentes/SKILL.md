@@ -26,8 +26,10 @@ ChatGPT, usa el navegador de pruebas del propio entorno si coordina ChatGPT.
 Si coordina otra aplicación, delega a Codex de ChatGPT con las pruebas de
 navegador del proyecto, como Playwright. Recoge los pasos verificados y
 señala los que quedaron bloqueados. Usa `--pruebas` en los encargos que
-requieren ejecutar tests. Si algún servicio se inició solo para las pruebas,
-ciérralo al terminar.
+requieren ejecutar tests. Para AGY, añade `--permitir-comando` con el comando
+exacto incluido en el encargo cuando la prueba necesite una autorización
+local, por ejemplo para una solicitud a la API de prueba. Si algún servicio se
+inició solo para las pruebas, ciérralo al terminar.
 
 ## Repartir el trabajo
 

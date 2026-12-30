@@ -86,9 +86,13 @@ def preparar_llamada(tarea: dict, encargo: str) -> tuple[list[str], bytes | None
         argumentos = [
             "--mode", modo, "--no-server", "--sandbox",
             "--disable-slash-commands", "--output-format", "text",
-            "--print-timeout", f"{tarea['limite_segundos']}s", "--print", prompt,
+            "--print-timeout", f"{tarea['limite_segundos']}s",
         ]
-        return [ejecutable, *argumentos], None
+        if tarea.get("comandos_agy"):
+            patrones = [re.escape(comando).replace(r"\ ", " ") for comando in tarea["comandos_agy"]]
+            permisos = {"permissions": {"allow": [f"command(regex:^{patron}$)" for patron in patrones]}}
+            argumentos.extend(["--settings", json.dumps(permisos)])
+        return [ejecutable, *argumentos, "--print", prompt], None
 
     herramientas = ["view", "glob", "grep"]
     permisos = "--allow-tool=write" if editar else "--deny-tool=write"
@@ -146,6 +150,8 @@ def iniciar(args: argparse.Namespace) -> dict:
         raise ValueError("Resume el encargo y referencia los archivos largos por ruta.")
     if not 1 <= args.limite <= 3600:
         raise ValueError("El límite debe estar entre 1 y 3600 segundos.")
+    if args.permitir_comando and (args.agente != "agy" or not args.pruebas):
+        raise ValueError("--permitir-comando se usa con --agente agy --pruebas.")
 
     identificador = uuid.uuid4().hex
     carpeta = TAREAS / identificador
@@ -167,6 +173,8 @@ def iniciar(args: argparse.Namespace) -> dict:
     }
     if instalacion_wsl:
         tarea["codex_wsl"] = instalacion_wsl
+    if args.permitir_comando:
+        tarea["comandos_agy"] = args.permitir_comando
     escribir_estado(carpeta, tarea)
     try:
         with (carpeta / "lanzador.txt").open("ab") as registro:
@@ -265,6 +273,9 @@ def main() -> int:
     modos.add_argument("--editar", action="store_true", help="Permite los cambios indicados en el encargo.")
     modos.add_argument("--pruebas", action="store_true", help="Ejecuta las verificaciones del encargo.")
     inicio.add_argument("--limite", type=int, default=300, help="Límite en segundos.")
+    inicio.add_argument(
+        "--permitir-comando", action="append", help="Comando exacto autorizado para una prueba de AGY."
+    )
     comandos.add_parser("listar").add_argument("--directorio")
     for comando in ("estado", "esperar", "salida", "_ejecutar"):
         subparser = comandos.add_parser(comando)

@@ -34,10 +34,10 @@ origen="$(cd -- "$(dirname -- "$0")" && pwd -P)/skills"
 if [[ ! -f "$origen/orquestration/SKILL.md" ]]; then
     temporal="$(mktemp -d)"
     trap 'rm -rf -- "$temporal"' EXIT
-    url='https://codeload.github.com/ElkinDelgado25/orquestration/tar.gz/refs/tags/v1.0.0'
+    url='https://codeload.github.com/ElkinDelgado25/orquestration/tar.gz/refs/tags/v1.0.1'
     curl --proto '=https' --fail --silent --show-error --location "$url" -o "$temporal/paquete.tar.gz"
     tar -xzf "$temporal/paquete.tar.gz" -C "$temporal"
-    origen="$temporal/orquestration-1.0.0/skills"
+    origen="$temporal/orquestration-1.0.1/skills"
 fi
 
 for skill in orquestration orquestar-agentes; do

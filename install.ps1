@@ -20,10 +20,10 @@ try {
         New-Item -Path $temporal -ItemType Directory | Out-Null
         $archivo = Join-Path $temporal 'orquestration.zip'
         $paquete = Join-Path $temporal 'paquete'
-        $url = 'https://codeload.github.com/ElkinDelgado25/orquestration/zip/refs/tags/v1.0.0'
+        $url = 'https://codeload.github.com/ElkinDelgado25/orquestration/zip/refs/tags/v1.0.1'
         Invoke-WebRequest -Uri $url -OutFile $archivo -UseBasicParsing
         Expand-Archive -LiteralPath $archivo -DestinationPath $paquete
-        $origen = Join-Path $paquete 'orquestration-1.0.0/skills'
+        $origen = Join-Path $paquete 'orquestration-1.0.1/skills'
     }
 
     foreach ($skill in $skills) {
