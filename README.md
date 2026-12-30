@@ -12,6 +12,7 @@ Descarga el instalador de tu sistema, abre una terminal en esa carpeta y ejecút
 **Windows**
 
 ```powershell
+Unblock-File -LiteralPath .\install.ps1
 .\install.ps1
 ```
 
