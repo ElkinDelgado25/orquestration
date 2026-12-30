@@ -1,0 +1,4 @@
+interface:
+  display_name: "Orquestar agentes"
+  short_description: "Delega y supervisa agentes locales"
+  default_prompt: "Usa $orquestar-agentes para repartir y supervisar esta tarea entre los agentes que te indique."
